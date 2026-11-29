@@ -239,6 +239,13 @@ html.modal-open { overflow: hidden; }
 .viewer-page { margin: 0 0 .9rem; font-size: .9rem; }
 .viewer-page a { color: var(--gold); text-underline-offset: 3px; }
 
+/* Liste statique des modèles (accueil, générée par tools/build_pages.py) */
+.all-models { max-width: 1180px; margin: 0 auto; padding: 0 1.5rem 2.5rem; }
+.all-models h2 { margin: 0 0 .6rem; font: 600 .78rem/1.2 var(--body); letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
+.all-models ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .3rem 1.4rem; }
+.all-models a { color: var(--muted); font-size: .92rem; text-decoration: none; }
+.all-models a:hover { color: var(--gold); text-decoration: underline; text-underline-offset: 3px; }
+
 /* Model page (models/<id>/, générée par tools/build_pages.py) */
 .mp { max-width: 1180px; margin: 0 auto; padding: .5rem 1.5rem 4rem; }
 .mp-back { margin: 0 0 1.2rem; font-size: .92rem; }

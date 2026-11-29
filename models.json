@@ -7,9 +7,44 @@
     {"id": "small", "label": "Small frame"},
     {"id": "medium", "label": "Medium frame"},
     {"id": "large", "label": "Large frame"},
-    {"id": "bas-relief", "label": "Bas-relief"}
+    {"id": "bas-relief", "label": "Bas-relief"},
+    {"id": "night-light", "label": "Night light"}
   ],
   "models": [
+    {
+      "id": "gingerbread-night-light",
+      "title": "Gingerbread House Night Light",
+      "tagline": "multicolour night light to 3D print",
+      "categories": ["night-light"],
+      "description": "A glowing gingerbread house in a cookie frame, printed in one piece on a 4-colour AMS.",
+      "details": [
+        "The whole scene comes off the plate finished: gingerbread walls and frame, puffy icing snow on the roof, candy-cane door posts, a wreath, a gingerbread man, and trees and stars in a night-blue sky. Everything is in relief, up to 12.7 mm deep, in four colours on an AMS. No kit of tiny parts, nothing to glue, no supports.",
+        "Slide a micro-LED fairy light into the slim back box and the windows light up. Their backs are printed as a thin white diffuser, so they glow evenly instead of showing bare LEDs. The snowdrift stand keeps it upright and runs the cable underneath to the battery box behind."
+      ],
+      "specs": [
+        ["Size", "84 × 160 × 20 mm · 100 × 50 mm on its stand"],
+        ["Relief", "Up to 12.7 mm deep in a 16.6 mm frame"],
+        ["Printing", "Scene face up in one piece · 4-colour AMS · no supports · PLA"],
+        ["Print time", "≈ 5 h 12 min · 146 g · 2 plates"],
+        ["Light", "Battery micro-LED fairy light on thin copper wire (about 1 m)"]
+      ],
+      "images": [
+        {"src": "images/gingerbread-night-light/01_lit-at-night.webp", "thumb": "images/gingerbread-night-light/01_lit-at-night-sm.webp", "caption": "Lit at night"},
+        {"src": "images/gingerbread-night-light/02_front.webp", "thumb": "images/gingerbread-night-light/02_front-sm.webp", "caption": "Front view"},
+        {"src": "images/gingerbread-night-light/03_lit-with-battery-box.webp", "thumb": "images/gingerbread-night-light/03_lit-with-battery-box-sm.webp", "caption": "Switched on, with the battery box"},
+        {"src": "images/gingerbread-night-light/04_on-the-shelf.webp", "thumb": "images/gingerbread-night-light/04_on-the-shelf-sm.webp", "caption": "On the shelf"},
+        {"src": "images/gingerbread-night-light/05_three-quarter.webp", "thumb": "images/gingerbread-night-light/05_three-quarter-sm.webp", "caption": "Three-quarter view"},
+        {"src": "images/gingerbread-night-light/06_side.webp", "thumb": "images/gingerbread-night-light/06_side-sm.webp", "caption": "Side view"},
+        {"src": "images/gingerbread-night-light/07_fairy-light-in-back-box.webp", "thumb": "images/gingerbread-night-light/07_fairy-light-in-back-box-sm.webp", "caption": "The fairy light laid in the back box"},
+        {"src": "images/gingerbread-night-light/08_panel-in-back-box.webp", "thumb": "images/gingerbread-night-light/08_panel-in-back-box-sm.webp", "caption": "The scene and its frame, printed in one piece"},
+        {"src": "images/gingerbread-night-light/09_panel-back-diffusers.webp", "thumb": "images/gingerbread-night-light/09_panel-back-diffusers-sm.webp", "caption": "Back of the panel: white window diffusers"},
+        {"src": "images/gingerbread-night-light/10_back-on-stand.webp", "thumb": "images/gingerbread-night-light/10_back-on-stand-sm.webp", "caption": "Back box on its snowdrift stand"},
+        {"src": "images/gingerbread-night-light/11_snowdrift-stand.webp", "thumb": "images/gingerbread-night-light/11_snowdrift-stand-sm.webp", "caption": "Snowdrift stand with its cable channel"}
+      ],
+      "makerworld": "https://makerworld.com/en/models/3706889-gingerbread-house-night-light-one-piece-ams",
+      "tags": ["Christmas", "Gingerbread", "AMS"],
+      "date": "2026-11-29"
+    },
     {
       "id": "hindu-temple",
       "title": "Hindu Temple",

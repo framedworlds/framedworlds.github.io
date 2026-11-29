@@ -61,6 +61,9 @@ sur mobile, miniatures), description, caractéristiques et liens.
   crée les deux tailles dans `images/<id>/` et affiche le bloc `"images"` à coller dans `models.json`
   (le premier fichier par ordre alphabétique sert de couverture ; ajuste les légendes si besoin).
 - `caption` : la légende affichée sous la photo dans la galerie.
+- `tagline` (facultatif) : le sous-titre utilisé dans le titre Google de la page et sur l'image de partage.
+  Par défaut « framed bas-relief to 3D print & paint » ; à changer pour un modèle d'un autre type
+  (ex. la veilleuse : « multicolour night light to 3D print »).
 - Les modèles sont triés du plus récent au plus ancien d'après `date` ; à date égale, l'ordre du fichier est conservé.
 
 ## Catégories (filtres)
@@ -87,8 +90,9 @@ Elles sont définies une seule fois en haut de `models.json`, et les filtres s'a
 
 Chaque modèle a sa propre page (`models/<id>/index.html`) avec un vrai titre, une description,
 les photos et les caractéristiques : c'est ce que Google indexe et ce qui s'affiche quand on partage
-le lien. Ces pages, leurs images de partage (`images/<id>/og.jpg`) et `sitemap.xml` sont **générés**
-à partir de `models.json` :
+le lien. Ces pages, leurs images de partage (`images/<id>/og.jpg`), `sitemap.xml` et la liste
+« All models » en bas de l'accueil (entre les repères `models:start` / `models:end` d'`index.html`)
+sont **générés** à partir de `models.json` :
 
 ```
 python tools/build_pages.py
