@@ -59,6 +59,32 @@ def _font(size, weight="700"):
             return ImageFont.load_default()
 
 
+MINI_WIDTH = 256
+
+
+def mini_path(img):
+    """Vignette 256 px (« <nom>-xs.webp ») à côté de la version -sm, ou None pour une image distante."""
+    t = img.get("thumb") or ""
+    if t.startswith("http") or not t.endswith("-sm.webp"):
+        return None
+    return t[: -len("-sm.webp")] + "-xs.webp"
+
+
+def make_minis(m):
+    """Crée les vignettes -xs manquantes ou plus anciennes que la photo."""
+    from PIL import Image, ImageOps
+    for img in m.get("images") or []:
+        out = mini_path(img)
+        if not out or img["src"].startswith("http"):
+            continue
+        src, dst = os.path.join(ROOT, img["src"]), os.path.join(ROOT, out)
+        if os.path.isfile(dst) and os.path.getmtime(dst) >= os.path.getmtime(src):
+            continue
+        im = ImageOps.exif_transpose(Image.open(src)).convert("RGB")
+        im.thumbnail((MINI_WIDTH, MINI_WIDTH * 4), Image.LANCZOS)
+        im.save(dst, "WEBP", quality=72, method=6)
+
+
 def og_path(m):
     """Chemin de l'image de partage, ou None si la couverture n'est pas hébergée sur le site."""
     imgs = m.get("images") or []
@@ -129,19 +155,26 @@ def page(m, data, others, year):
         s = img.get("thumb") if small and img.get("thumb") else img["src"]
         return s if s.startswith("http") else "/" + s
 
+    def tiny(img):
+        p = mini_path(img)
+        return "/" + p if p else src(img, True)
+
+    def srcset(img):
+        return f"{src(img, True)} 800w, {src(img)} 1600w" if img.get("thumb") else ""
+
     alt = lambda img: e(f"{title} — {img.get('caption', '')}".rstrip(" —"))
     gallery = ""
     if imgs:
         first = imgs[0]
         thumbs = "".join(
-            f'<button type="button" data-full="{e(src(i))}" data-alt="{alt(i)}" data-caption="{e(i.get("caption", ""))}"'
+            f'<button type="button" data-low="{e(src(i, True))}" data-srcset="{e(srcset(i))}" data-alt="{alt(i)}" data-caption="{e(i.get("caption", ""))}"'
             f'{" aria-current=\"true\"" if k == 0 else ""} aria-label="Photo {k + 1} of {len(imgs)}: {e(i.get("caption", ""))}">'
-            f'<img src="{e(src(i, True))}" alt="" loading="lazy" decoding="async"></button>'
+            f'<img src="{e(tiny(i))}" alt="" width="128" height="96" decoding="async"></button>'
             for k, i in enumerate(imgs))
         gallery = f"""
       <div class="mp-gallery">
         <figure class="mp-stage">
-          <img id="mp-main" src="{e(src(first))}" alt="{alt(first)}" width="1600" height="1200" decoding="async">
+          <img id="mp-main" src="{e(src(first, True))}" data-srcset="{e(srcset(first))}" alt="{alt(first)}" width="1600" height="1200" fetchpriority="high">
           <figcaption id="mp-caption">{e(first.get("caption", ""))}</figcaption>
         </figure>
         <div class="mp-thumbs">{thumbs}</div>
@@ -239,16 +272,29 @@ def page(m, data, others, year):
   (function () {{
     var main = document.getElementById("mp-main"), cap = document.getElementById("mp-caption");
     var btns = [].slice.call(document.querySelectorAll(".mp-thumbs button"));
-    var pos = 0;
+    var pos = 0, token = 0;
+    // Width the big photo is displayed at (see .mp-layout in styles.css).
+    var SIZES = "(max-width: 860px) calc(100vw - 2rem), min(650px, calc((100vw - 86px) * .59))";
+    // The small version shows at once; the size the screen needs replaces it once loaded.
+    function upgrade(set) {{
+      var t = ++token;
+      main.removeAttribute("srcset");
+      if (!set) return;
+      var im = new Image();
+      im.sizes = SIZES; im.srcset = set;
+      im.onload = function () {{ if (t === token) {{ main.sizes = SIZES; main.srcset = set; }} }};
+    }}
     function show(i) {{
       if (!btns.length) return;
       pos = (i + btns.length) % btns.length;
       var b = btns[pos];
-      main.src = b.getAttribute("data-full"); main.alt = b.getAttribute("data-alt");
+      main.src = b.getAttribute("data-low"); main.alt = b.getAttribute("data-alt");
+      upgrade(b.getAttribute("data-srcset"));
       cap.textContent = b.getAttribute("data-caption");
       btns.forEach(function (x, k) {{ if (k === pos) x.setAttribute("aria-current", "true"); else x.removeAttribute("aria-current"); }});
     }}
     btns.forEach(function (b, k) {{ b.addEventListener("click", function () {{ show(k); }}); }});
+    if (main) upgrade(main.getAttribute("data-srcset"));
     document.addEventListener("keydown", function (ev) {{
       if (ev.key === "ArrowRight") show(pos + 1);
       if (ev.key === "ArrowLeft") show(pos - 1);
@@ -319,6 +365,7 @@ def main():
         with open(path, "w", encoding="utf-8", newline="\n") as f:
             f.write(content)
     for m in models:
+        make_minis(m)
         make_og(m)
         print(f"ok  models/{m['id']}/")
     out_dir = os.path.join(ROOT, "models")

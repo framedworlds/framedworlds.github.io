@@ -148,6 +148,10 @@ if not errors:
     if stale_files:
         errors.append("pages pas à jour (" + ", ".join(stale_files[:3]) + ("…" if len(stale_files) > 3 else "")
                       + ") : lance  python tools/build_pages.py")
+    missing_minis = [p for m in built_models for i in (m.get("images") or [])
+                     for p in [build_pages.mini_path(i)] if p and not os.path.isfile(os.path.join(ROOT, p))]
+    if missing_minis:
+        errors.append(f"{len(missing_minis)} vignette(s) -xs manquante(s) ({missing_minis[0]}…) : lance  python tools/build_pages.py")
     for m in built_models:
         og = build_pages.og_path(m)
         if og and not os.path.isfile(os.path.join(ROOT, og)):
