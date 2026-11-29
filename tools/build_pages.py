@@ -26,6 +26,15 @@ def safe_url(u):
     return u if isinstance(u, str) and u.startswith(("https://", "http://")) else None
 
 
+DEFAULT_TAGLINE = "framed bas-relief to 3D print & paint"
+
+
+def tagline(m):
+    """Sous-titre du modèle (titre de la page, image de partage) : champ « tagline » ou valeur par défaut."""
+    t = (m.get("tagline") or DEFAULT_TAGLINE).strip()
+    return t[:1].lower() + t[1:]
+
+
 def meta_description(m):
     text = " ".join([m.get("description", "")] + list(m.get("details") or [])).strip()
     text = " ".join(text.split())
@@ -95,7 +104,8 @@ def make_og(m):
     for ln in lines:
         d.text((x0, y), ln, font=f, fill=light); y += int(size * 1.08)
     d.line((x0, y + 20, x0 + maxw, y + 20), fill=(90, 78, 50), width=2)
-    d.text((x0, y + 40), "Framed bas-relief to 3D print & paint", font=_font(30, "600"), fill=muted)
+    tl = tagline(m)
+    d.text((x0, y + 40), tl[:1].upper() + tl[1:], font=_font(30, "600"), fill=muted)
     d.text((x0, H - PAD - 40), "framedworlds.com", font=_font(30), fill=gold)
     og.save(os.path.join(ROOT, out), "JPEG", quality=86, optimize=True, progressive=True)
     return out
@@ -168,7 +178,7 @@ def page(m, data, others, year):
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <!-- Page générée par tools/build_pages.py à partir de models.json : ne pas modifier à la main -->
-  <title>{e(title)} — framed bas-relief to 3D print &amp; paint | Framed Worlds</title>
+  <title>{e(title)} — {e(tagline(m))} | Framed Worlds</title>
   <meta name="description" content="{e(desc)}">
   <meta name="theme-color" content="#0F1424">
   <link rel="canonical" href="{e(url)}">
@@ -181,7 +191,9 @@ def page(m, data, others, year):
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/assets/favicon-96.png" sizes="96x96" type="image/png">
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
   <link rel="preload" href="/assets/fonts/cormorant-sc-700.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/styles.css">
@@ -264,6 +276,24 @@ def sitemap(models):
     return f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{body}</urlset>\n'
 
 
+START, END = "<!-- models:start", "<!-- models:end -->"
+
+
+def home_index(models):
+    """Liste statique des modèles insérée dans index.html (liens lisibles par Google sans JavaScript)."""
+    with open(os.path.join(ROOT, "index.html"), encoding="utf-8") as f:
+        html_ = f.read()
+    a = html_.find(START)
+    b = html_.find(END)
+    if a < 0 or b < a:
+        return None
+    a = html_.index("-->", a) + 3
+    ordered = sorted(models, key=lambda m: m.get("date") or "", reverse=True)
+    items = "".join(f'\n      <li><a href="/models/{e(m["id"])}/">{e(m["title"])}</a></li>' for m in ordered)
+    block = f'\n    <h2>All models</h2>\n    <ul>{items}\n    </ul>\n    '
+    return html_[:a] + block + html_[b:]
+
+
 def build(data):
     """Retourne {chemin relatif: contenu} pour toutes les pages + sitemap (utilisé aussi par check.py)."""
     models = [m for m in data.get("models", []) if m.get("id") and m.get("title")]
@@ -274,6 +304,9 @@ def build(data):
         others = [o for o in models if o is not m]
         files[f"models/{m['id']}/index.html"] = page(m, data, others, year)
     files["sitemap.xml"] = sitemap(models)
+    index = home_index(models)
+    if index is not None:
+        files["index.html"] = index
     return models, files
 
 
