@@ -11,7 +11,7 @@ models.json    ← le seul fichier à modifier au quotidien
 models/<id>/   une page par modèle, générée (ne pas modifier à la main)
 sitemap.xml    liste des pages pour Google, générée
 robots.txt     autorise l'indexation et indique le sitemap
-images/        photos des modèles (+ og.jpg : aperçu des partages, généré)
+images/        photos des modèles (+ générés : og.jpg pour les partages, *-xs.webp pour les vignettes)
 assets/        logo, favicon, image de partage de l'accueil, police
 check.py       vérification avant publication
 tools/         photos.py (préparation des photos), build_pages.py (pages modèles)
@@ -90,7 +90,8 @@ Elles sont définies une seule fois en haut de `models.json`, et les filtres s'a
 
 Chaque modèle a sa propre page (`models/<id>/index.html`) avec un vrai titre, une description,
 les photos et les caractéristiques : c'est ce que Google indexe et ce qui s'affiche quand on partage
-le lien. Ces pages, leurs images de partage (`images/<id>/og.jpg`), `sitemap.xml` et la liste
+le lien. Ces pages, leurs images de partage (`images/<id>/og.jpg`), les petites vignettes de galerie
+(`*-xs.webp`, 256 px), `sitemap.xml` et la liste
 « All models » en bas de l'accueil (entre les repères `models:start` / `models:end` d'`index.html`)
 sont **générés** à partir de `models.json` :
 
