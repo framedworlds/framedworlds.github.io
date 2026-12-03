@@ -12,6 +12,75 @@
   ],
   "models": [
     {
+      "id": "blacksmiths-forge",
+      "title": "Blacksmith's Forge",
+      "collection": "Guild Street",
+      "categories": ["bas-relief"],
+      "description": "The smith's corner, fire and all.",
+      "details": [
+        "A stone hearth with a fire under a tall riveted hood, walls hung with chains, rings and tools, and a few accessories at the foot of the hearth, all under a stone arch, with a timbered gable and the smith's sign above.",
+        "Glowing orange embers fading into soot black, dark iron and grey stone: a fun one for glow effects. The one in the photos is just my take."
+      ],
+      "specs": [
+        ["Relief", "70 × 146 × 15 mm"],
+        ["Framed", "78 × 154 mm in the black large frame, up to 92 × 168 mm in wood moulding"],
+        ["Visible scene", "64 × 140 mm"],
+        ["Printing", "Upright, tree supports · 0.08 mm layers · PLA"],
+        ["Print time", "≈ 12 h 20 min · 58 g · single colour"]
+      ],
+      "images": [
+        {"src": "images/blacksmiths-forge/01_photo_DSC_0468_nef_contexte.webp", "thumb": "images/blacksmiths-forge/01_photo_DSC_0468_nef_contexte-sm.webp", "caption": "In its frame"},
+        {"src": "images/blacksmiths-forge/02_photo_DSC_0426_nef_43.webp", "thumb": "images/blacksmiths-forge/02_photo_DSC_0426_nef_43-sm.webp", "caption": "Front view"},
+        {"src": "images/blacksmiths-forge/03_photo_DSC_0524_nef_contexte.webp", "thumb": "images/blacksmiths-forge/03_photo_DSC_0524_nef_contexte-sm.webp", "caption": "Close-up: the timbered gable and the smith's sign"},
+        {"src": "images/blacksmiths-forge/04_photo_DSC_0526_nef_contexte.webp", "thumb": "images/blacksmiths-forge/04_photo_DSC_0526_nef_contexte-sm.webp", "caption": "Close-up: the hearth, its fire and the riveted hood"},
+        {"src": "images/blacksmiths-forge/05_photo_DSC_0427_nef_43.webp", "thumb": "images/blacksmiths-forge/05_photo_DSC_0427_nef_43-sm.webp", "caption": "On display"},
+        {"src": "images/blacksmiths-forge/06_photo_DSC_0429_nef_43.webp", "thumb": "images/blacksmiths-forge/06_photo_DSC_0429_nef_43-sm.webp", "caption": "Side view, on its stand"},
+        {"src": "images/blacksmiths-forge/07_rendu_face.webp", "thumb": "images/blacksmiths-forge/07_rendu_face-sm.webp", "caption": "3D render, front view (unpainted)"},
+        {"src": "images/blacksmiths-forge/08_rendu_trois_quarts.webp", "thumb": "images/blacksmiths-forge/08_rendu_trois_quarts-sm.webp", "caption": "3D render, three-quarter view (unpainted)"}
+      ],
+      "makerworld": "https://makerworld.com/en/models/3740045-blacksmith-s-forge-framed-diorama",
+      "links": [
+        {"label": "Frame & stand (separate free model)", "url": "https://makerworld.com/en/models/3664626-frames-for-bas-relief-dioramas"}
+      ],
+      "tags": ["Blacksmith", "Forge", "Fantasy"],
+      "date": "2026-12-03"
+    },
+    {
+      "id": "medieval-tavern",
+      "title": "Medieval Tavern",
+      "collection": "Guild Street",
+      "categories": ["bas-relief"],
+      "description": "Where the adventurers end up every evening.",
+      "details": [
+        "A fantasy inn front: a timber-framed upper floor with a gable and a small leaded window, over a stone ground floor with an arched plank door, a shuttered window, and barrels and crates by the entrance. The relief comes in three parts: main facade, roof and upper floor.",
+        "Dark beams on cream plaster, grey stone and warm light behind the window. Add a sign and name your own tavern. The one in the photos is just my take."
+      ],
+      "specs": [
+        ["Relief", "70 × 146 × 16 mm · 3 parts"],
+        ["Framed", "78 × 154 mm in the black large frame, up to 92 × 168 mm in wood moulding"],
+        ["Visible scene", "64 × 140 mm"],
+        ["Printing", "Upright, tree supports · 0.16 mm layers · PLA"],
+        ["Print time", "≈ 12 h 05 min · 54 g · single colour"]
+      ],
+      "images": [
+        {"src": "images/medieval-tavern/01_photo_DSC_0470_nef_contexte.webp", "thumb": "images/medieval-tavern/01_photo_DSC_0470_nef_contexte-sm.webp", "caption": "In its frame"},
+        {"src": "images/medieval-tavern/02_photo_DSC_0373_nef_43.webp", "thumb": "images/medieval-tavern/02_photo_DSC_0373_nef_43-sm.webp", "caption": "Front view"},
+        {"src": "images/medieval-tavern/03_photo_DSC_0521_nef_contexte.webp", "thumb": "images/medieval-tavern/03_photo_DSC_0521_nef_contexte-sm.webp", "caption": "Close-up: the arched door, barrels and crates"},
+        {"src": "images/medieval-tavern/04_photo_DSC_0523_nef_contexte.webp", "thumb": "images/medieval-tavern/04_photo_DSC_0523_nef_contexte-sm.webp", "caption": "Close-up: the timber-framed upper floor and its leaded window"},
+        {"src": "images/medieval-tavern/05_photo_DSC_0411_nef_43.webp", "thumb": "images/medieval-tavern/05_photo_DSC_0411_nef_43-sm.webp", "caption": "On display"},
+        {"src": "images/medieval-tavern/06_photo_DSC_0412_nef_43.webp", "thumb": "images/medieval-tavern/06_photo_DSC_0412_nef_43-sm.webp", "caption": "Three-quarter view"},
+        {"src": "images/medieval-tavern/07_photo_DSC_0414_nef_43.webp", "thumb": "images/medieval-tavern/07_photo_DSC_0414_nef_43-sm.webp", "caption": "Three-quarter view, other side"},
+        {"src": "images/medieval-tavern/08_rendu_face.webp", "thumb": "images/medieval-tavern/08_rendu_face-sm.webp", "caption": "3D render, front view (unpainted)"},
+        {"src": "images/medieval-tavern/09_rendu_trois_quarts.webp", "thumb": "images/medieval-tavern/09_rendu_trois_quarts-sm.webp", "caption": "3D render, three-quarter view (unpainted)"}
+      ],
+      "makerworld": "https://makerworld.com/en/models/3739250-medieval-tavern-framed-fantasy-bas-relief-diorama",
+      "links": [
+        {"label": "Frame & stand (separate free model)", "url": "https://makerworld.com/en/models/3664626-frames-for-bas-relief-dioramas"}
+      ],
+      "tags": ["Tavern", "Half-timbered", "Fantasy"],
+      "date": "2026-12-03"
+    },
+    {
       "id": "gingerbread-night-light",
       "title": "Gingerbread House Night Light",
       "tagline": "multicolour night light to 3D print",
