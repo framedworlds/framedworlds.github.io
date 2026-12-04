@@ -9,7 +9,7 @@
   sitemap.xml                accueil + toutes les pages modèles
 Nécessite Pillow (pip install pillow). Fonttools est facultatif (police du titre sur og.jpg).
 """
-import html, io, json, os, sys
+import html, io, json, os, re, sys, unicodedata
 from datetime import date
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -20,6 +20,13 @@ e = lambda s: html.escape(str(s), quote=True)
 def load():
     with open(os.path.join(ROOT, "models.json"), encoding="utf-8") as f:
         return json.load(f)
+
+
+def slug(text):
+    """« Guild Street » -> « guild-street » (même règle que slug() dans app.js)."""
+    t = unicodedata.normalize("NFD", str(text or "").lower())
+    t = "".join(c for c in t if not unicodedata.combining(c))
+    return re.sub(r"[^a-z0-9]+", "-", t).strip("-")
 
 
 def safe_url(u):
@@ -249,7 +256,7 @@ def page(m, data, others, year):
     <p class="mp-back"><a href="/#models">← All worlds</a></p>
     <article class="mp-layout">{gallery}
       <div class="mp-info">
-        {f'<p class="eyebrow">{e(m["collection"])}</p>' if m.get("collection") else ""}
+        {f'<p class="eyebrow"><a href="/?collection={e(slug(m["collection"]))}#models">{e(m["collection"])}</a></p>' if m.get("collection") else ""}
         <h1>{e(title)}</h1>
         {f'<p class="lead">{e(m["description"])}</p>' if m.get("description") else ""}
         {details}
@@ -335,8 +342,15 @@ def home_index(models):
         return None
     a = html_.index("-->", a) + 3
     ordered = sorted(models, key=lambda m: m.get("date") or "", reverse=True)
-    items = "".join(f'\n      <li><a href="/models/{e(m["id"])}/">{e(m["title"])}</a></li>' for m in ordered)
-    block = f'\n    <h2>All models</h2>\n    <ul>{items}\n    </ul>\n    '
+    groups = {}
+    for m in ordered:  # collections in order of their newest model
+        groups.setdefault(m.get("collection") or "Other", []).append(m)
+    block = "\n    <h2>All models</h2>"
+    for name, ms in groups.items():
+        items = "".join(f'\n        <li><a href="/models/{e(m["id"])}/">{e(m["title"])}</a></li>' for m in ms)
+        block += (f'\n    <div class="all-models-group">\n      <h3><a href="/?collection={e(slug(name))}#models">{e(name)}</a></h3>'
+                  f'\n      <ul>{items}\n      </ul>\n    </div>')
+    block += "\n    "
     return html_[:a] + block + html_[b:]
 
 
@@ -347,7 +361,11 @@ def build(data):
     year = max(dates)[:4] if dates else str(date.today().year)
     files = {}
     for m in models:
+        # « More worlds » : same collection first, then the newest
         others = [o for o in models if o is not m]
+        same = [o for o in others if o.get("collection") == m.get("collection")]
+        rest = sorted([o for o in others if o.get("collection") != m.get("collection")], key=lambda o: o.get("date") or "", reverse=True)
+        others = sorted(same, key=lambda o: o.get("date") or "", reverse=True) + rest
         files[f"models/{m['id']}/index.html"] = page(m, data, others, year)
     files["sitemap.xml"] = sitemap(models)
     index = home_index(models)

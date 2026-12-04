@@ -66,25 +66,34 @@ sur mobile, miniatures), description, caractéristiques et liens.
   (ex. la veilleuse : « multicolour night light to 3D print »).
 - Les modèles sont triés du plus récent au plus ancien d'après `date` ; à date égale, l'ordre du fichier est conservé.
 
-## Catégories (filtres)
+## Collections (filtres)
 
-Elles sont définies une seule fois en haut de `models.json`, et les filtres s'affichent dans cet ordre :
+Les filtres de l'accueil sont les **collections** : chaque valeur de `"collection"` (Sacred Facades,
+Guild Street, Holiday Lights…) devient un filtre, avec son nombre de modèles. Il n'y a rien à déclarer :
+une nouvelle collection apparaît dès qu'un modèle la porte. La plus récente s'affiche en premier.
+
+- Écris le nom exactement de la même façon sur tous les modèles d'une collection (majuscules comprises).
+- La barre de filtres n'apparaît qu'à partir de **deux collections**.
+- Chaque collection a son propre lien, par exemple `https://framedworlds.com/?collection=guild-street`
+  (le nom en minuscules, espaces remplacés par des tirets). Le bandeau de collection sur la page d'un
+  modèle et la liste « All models » en bas de l'accueil pointent vers ce lien.
+
+## Catégories (étiquettes)
+
+Les catégories (`bas-relief`, `night-light`…) s'affichent comme étiquettes sur les cartes et les pages.
+Elles sont définies une seule fois en haut de `models.json` :
 
 ```json
 "categories": [
-  {"id": "small", "label": "Small frame"},
-  {"id": "medium", "label": "Medium frame"},
-  {"id": "large", "label": "Large frame"},
-  {"id": "bas-relief", "label": "Bas-relief"}
+  {"id": "bas-relief", "label": "Bas-relief"},
+  {"id": "night-light", "label": "Night light"}
 ]
 ```
 
 - `id` : en minuscules, sans espace (c'est ce que tu mets dans `"categories"` de chaque modèle).
 - `label` : le texte affiché sur le site, modifiable librement.
-- Un modèle peut avoir plusieurs catégories, par exemple `["large", "bas-relief"]`.
-- Une catégorie sans modèle est masquée, et la barre de filtres n'apparaît qu'à partir de
-  **deux catégories utilisées**.
-- Chaque filtre a son propre lien, par exemple `https://framedworlds.com/?category=bas-relief`.
+- Un modèle peut avoir plusieurs catégories.
+- L'ancien lien `https://framedworlds.com/?category=bas-relief` filtre toujours par catégorie.
 
 ## Pages modèles (référencement Google)
 
