@@ -12,6 +12,76 @@
   ],
   "models": [
     {
+      "id": "fantasy-library",
+      "title": "Fantasy Library",
+      "collection": "Guild Street",
+      "categories": ["bas-relief"],
+      "description": "For the bookworm's shelf.",
+      "details": [
+        "A fantasy library with one huge pointed-arch window full of books. Below it, a stone ground floor with an arched door and two small windows, and a tiled roof on top. The miniature books are printed right into the window bay.",
+        "Paint every spine a different colour and the window lights up. Warm stone and a dark roof keep the books the star. The one in the photos is just my take."
+      ],
+      "specs": [
+        ["Relief", "70 × 146 × 15 mm"],
+        ["Framed", "78 × 154 mm in the black large frame, up to 92 × 168 mm in wood moulding"],
+        ["Visible scene", "64 × 140 mm"],
+        ["Printing", "Upright · 0.08 mm layers · PLA"],
+        ["Print time", "≈ 10 h 05 min · 49 g · single colour"]
+      ],
+      "images": [
+        {"src": "images/fantasy-library/01_photo_DSC_0466_nef_contexte.webp", "thumb": "images/fantasy-library/01_photo_DSC_0466_nef_contexte-sm.webp", "caption": "In its frame"},
+        {"src": "images/fantasy-library/02_photo_DSC_0431_nef_43.webp", "thumb": "images/fantasy-library/02_photo_DSC_0431_nef_43-sm.webp", "caption": "Front view"},
+        {"src": "images/fantasy-library/03_photo_DSC_0467_nef_contexte.webp", "thumb": "images/fantasy-library/03_photo_DSC_0467_nef_contexte-sm.webp", "caption": "On display"},
+        {"src": "images/fantasy-library/04_photo_DSC_0530_nef_contexte.webp", "thumb": "images/fantasy-library/04_photo_DSC_0530_nef_contexte-sm.webp", "caption": "Close-up: the pointed-arch window full of books"},
+        {"src": "images/fantasy-library/05_photo_DSC_0531_nef_contexte.webp", "thumb": "images/fantasy-library/05_photo_DSC_0531_nef_contexte-sm.webp", "caption": "Close-up: the miniature books in the window bay"},
+        {"src": "images/fantasy-library/06_photo_DSC_0432_nef_43.webp", "thumb": "images/fantasy-library/06_photo_DSC_0432_nef_43-sm.webp", "caption": "Three-quarter view"},
+        {"src": "images/fantasy-library/07_photo_DSC_0434_nef_43.webp", "thumb": "images/fantasy-library/07_photo_DSC_0434_nef_43-sm.webp", "caption": "Three-quarter view, other side"},
+        {"src": "images/fantasy-library/08_rendu_face.webp", "thumb": "images/fantasy-library/08_rendu_face-sm.webp", "caption": "3D render, front view (unpainted)"},
+        {"src": "images/fantasy-library/09_rendu_trois_quarts.webp", "thumb": "images/fantasy-library/09_rendu_trois_quarts-sm.webp", "caption": "3D render, three-quarter view (unpainted)"}
+      ],
+      "makerworld": "https://makerworld.com/en/models/3743493-fantasy-library-framed-diorama",
+      "links": [
+        {"label": "Frame & stand (separate free model)", "url": "https://makerworld.com/en/models/3664626-frames-for-bas-relief-dioramas"}
+      ],
+      "tags": ["Library", "Books", "Fantasy"],
+      "date": "2026-12-04"
+    },
+    {
+      "id": "alchemists-shop",
+      "title": "Alchemist's Shop",
+      "collection": "Guild Street",
+      "categories": ["bas-relief"],
+      "description": "Every fantasy town needs someone brewing questionable potions.",
+      "details": [
+        "A big copper still takes up the top of this shopfront: an alembic with a porthole, a coiled pipe and little shelves of flasks, against a stone wall in a timber frame. Below, a half-moon window and a shop bay window sit beside an arched wooden door. The two window grilles are separate parts, so you can paint behind them first and fit them at the end.",
+        "Copper, stone, timber and glass: a great piece for metallics. Shiny copper with a green verdigris wash on the still, dark wood, and a glowing colour in the flasks. The one in the photos is just my take."
+      ],
+      "specs": [
+        ["Relief", "70 × 146 × 15 mm · relief + 2 window grilles"],
+        ["Framed", "78 × 154 mm in the black large frame, up to 92 × 168 mm in wood moulding"],
+        ["Visible scene", "64 × 140 mm"],
+        ["Printing", "Relief upright, grilles flat, no supports · 0.08 mm layers · PLA"],
+        ["Print time", "≈ 7 h 15 min · 47 g · single colour"]
+      ],
+      "images": [
+        {"src": "images/alchemists-shop/01_photo_DSC_0469_nef_contexte.webp", "thumb": "images/alchemists-shop/01_photo_DSC_0469_nef_contexte-sm.webp", "caption": "In its frame"},
+        {"src": "images/alchemists-shop/02_photo_DSC_0418_nef_43.webp", "thumb": "images/alchemists-shop/02_photo_DSC_0418_nef_43-sm.webp", "caption": "Front view"},
+        {"src": "images/alchemists-shop/03_photo_DSC_0527_nef_contexte.webp", "thumb": "images/alchemists-shop/03_photo_DSC_0527_nef_contexte-sm.webp", "caption": "Close-up: the arched door and the bay window full of flasks"},
+        {"src": "images/alchemists-shop/04_photo_DSC_0528_nef_contexte.webp", "thumb": "images/alchemists-shop/04_photo_DSC_0528_nef_contexte-sm.webp", "caption": "Close-up: the copper still and its shelves of flasks"},
+        {"src": "images/alchemists-shop/05_photo_DSC_0419_nef_43.webp", "thumb": "images/alchemists-shop/05_photo_DSC_0419_nef_43-sm.webp", "caption": "On display"},
+        {"src": "images/alchemists-shop/06_photo_DSC_0420_nef_43.webp", "thumb": "images/alchemists-shop/06_photo_DSC_0420_nef_43-sm.webp", "caption": "Three-quarter view"},
+        {"src": "images/alchemists-shop/07_photo_DSC_0423_nef_43.webp", "thumb": "images/alchemists-shop/07_photo_DSC_0423_nef_43-sm.webp", "caption": "Side view, on its stand"},
+        {"src": "images/alchemists-shop/08_rendu_face.webp", "thumb": "images/alchemists-shop/08_rendu_face-sm.webp", "caption": "3D render, front view (unpainted)"},
+        {"src": "images/alchemists-shop/09_rendu_trois_quarts.webp", "thumb": "images/alchemists-shop/09_rendu_trois_quarts-sm.webp", "caption": "3D render, three-quarter view (unpainted)"}
+      ],
+      "makerworld": "https://makerworld.com/en/models/3742694-alchemist-s-shop-framed-diorama",
+      "links": [
+        {"label": "Frame & stand (separate free model)", "url": "https://makerworld.com/en/models/3664626-frames-for-bas-relief-dioramas"}
+      ],
+      "tags": ["Alchemist", "Potion shop", "Fantasy"],
+      "date": "2026-12-04"
+    },
+    {
       "id": "blacksmiths-forge",
       "title": "Blacksmith's Forge",
       "collection": "Guild Street",
