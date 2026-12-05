@@ -61,6 +61,12 @@
     return img.alt || (m.title || "Model") + (img.caption ? " — " + img.caption : "");
   }
 
+  // "Guild Street" -> "guild-street" (used in ?collection= links).
+  function slug(text) {
+    return String(text || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+      .replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+  }
+
   function catsOf(m) {
     return Array.isArray(m.categories) ? m.categories.filter(function (c) { return catLabel[c]; }) : [];
   }
@@ -312,35 +318,45 @@
       (data.categories || []).forEach(function (c) {
         if (c && c.id && c.label) catLabel[c.id] = c.label;
       });
-      var used = (data.categories || []).filter(function (c) {
-        return catLabel[c.id] && models.some(function (m) { return catsOf(m).indexOf(c.id) !== -1; });
+
+      // Filters = collections (Guild Street, Sacred Facades…), newest collection first.
+      // Every new collection in models.json gets its own filter automatically.
+      var collections = [];
+      models.forEach(function (m) {
+        if (!m.collection) return;
+        var id = slug(m.collection);
+        if (id && !collections.some(function (c) { return c.id === id; })) collections.push({ id: id, label: m.collection });
       });
+      function inGroup(m, id) { return id === "all" || slug(m.collection) === id; }
 
       var params = new URLSearchParams(location.search);
-      var active = params.get("category");
-      if (!used.some(function (c) { return c.id === active; })) active = "all";
+      var active = params.get("collection");
+      if (!collections.some(function (c) { return c.id === active; })) active = "all";
+      // older links: ?category=<id> still filters, without a chip
+      var legacyCat = active === "all" && catLabel[params.get("category")] ? params.get("category") : null;
 
       function render() {
         grid.textContent = "";
         models
-          .filter(function (m) { return active === "all" || catsOf(m).indexOf(active) !== -1; })
+          .filter(function (m) { return inGroup(m, active) && (!legacyCat || catsOf(m).indexOf(legacyCat) !== -1); })
           .forEach(function (m, i) { grid.appendChild(card(m, i)); });
       }
 
-      // filters only make sense with at least two categories in use
-      if (used.length >= 2) {
-        var chips = [{ id: "all", label: "All" }].concat(used);
+      // filters only make sense with at least two collections
+      if (collections.length >= 2) {
+        var chips = [{ id: "all", label: "All" }].concat(collections);
         chips.forEach(function (c) {
-          var n = c.id === "all" ? models.length
-            : models.filter(function (m) { return catsOf(m).indexOf(c.id) !== -1; }).length;
-          var b = el("button", { type: "button", class: "chip", "data-cat": c.id, "aria-pressed": String(c.id === active) }, c.label);
+          var n = models.filter(function (m) { return inGroup(m, c.id); }).length;
+          var b = el("button", { type: "button", class: "chip", "data-cat": c.id, "aria-pressed": String(c.id === active && !legacyCat) }, c.label);
           b.appendChild(el("span", { class: "count", "aria-hidden": "true" }, String(n)));
           b.addEventListener("click", function () {
             active = c.id;
+            legacyCat = null;
             filters.querySelectorAll(".chip").forEach(function (x) {
               x.setAttribute("aria-pressed", String(x.getAttribute("data-cat") === active));
             });
-            setParam("category", active === "all" ? null : active);
+            setParam("category", null);
+            setParam("collection", active === "all" ? null : active);
             render();
           });
           filters.appendChild(b);
